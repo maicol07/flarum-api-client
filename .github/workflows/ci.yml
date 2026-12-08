@@ -50,6 +50,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    secrets:
+      gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
     with:
       # The older 2-part tags (1.4, 1.5...) keep their changelog section.
       tag_pattern: '^[0-9]+\.[0-9]+(\.[0-9]+)?$'
