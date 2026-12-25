@@ -63,7 +63,8 @@ class DiscussionTest extends TestCase
             self::assertNotNull($discussion->tags, 'The relation tags should be set on a discussion.');
         }
 
-        self::assertNotNull($discussion->firstPost, 'A discussion has a start post.');
+        // The list does not include the first posts.
+        self::assertNotNull($item->firstPost, 'A discussion has a start post.');
 
         return $discussion;
     }
