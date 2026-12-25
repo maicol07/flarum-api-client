@@ -169,6 +169,14 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function acceptsNonNumericRelationshipIds(): void
+    {
+        $item = $this->client('{"data":{"type":"posts","id":"1","relationships":{"poll":{"data":{"type":"polls","id":"abc"}}}}}')->request();
+
+        self::assertNull($item->relationships['poll']);
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);

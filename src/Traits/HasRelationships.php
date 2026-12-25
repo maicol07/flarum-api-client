@@ -27,7 +27,7 @@ trait HasRelationships
             if (Arr::get($data, 'type')) {
                 $this->relationships[$attribute] = $this->parseRelationshipItem(
                     Arr::get($data, 'type'),
-                    Arr::get($data, 'id')
+                    (int) Arr::get($data, 'id')
                 );
             } else {
                 $this->relationships[$attribute] = [];
