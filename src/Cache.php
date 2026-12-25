@@ -78,7 +78,7 @@ class Cache
      */
     public function set(int $id, Item $item, ?string $type = null): Cache
     {
-        $this->getStore($type)->put($id, $item, $this->duration);
+        $this->getStore($type)->put($id, $item, $this->duration * 60);
 
         return $this;
     }

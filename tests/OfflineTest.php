@@ -6,6 +6,8 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Contracts\Cache\Store;
+use Maicol07\Flarum\Api\Cache;
 use Maicol07\Flarum\Api\Client;
 use Maicol07\Flarum\Api\Exceptions\InvalidArgumentException;
 use Maicol07\Flarum\Api\Exceptions\UnauthorizedRequestMethodException;
@@ -322,6 +324,16 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
 
         self::assertSame([3, 2, 1], $collection->latest()->pluck('id')->all());
         self::assertSame([3], $collection->latest('createdAt', 1)->pluck('id')->all());
+    }
+
+    /** @test */
+    public function cachesForAnHour(): void
+    {
+        $store = $this->createMock(Store::class);
+        $store->expects(self::once())->method('put')->with(1, self::isInstanceOf(Item::class), 3600);
+
+        // The cache clones the store: PHPUnit shares the expectations with the clone.
+        (new Cache($store))->set(1, new Item(), 'discussions');
     }
 
     /** @test */
