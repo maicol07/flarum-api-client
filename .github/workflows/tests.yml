@@ -53,6 +53,9 @@ jobs:
 
       - name: Install dependencies
         run: composer install --prefer-dist
+        env:
+          # The dependencies supporting PHP < 8.2 have known advisories: allow them in these tests only.
+          COMPOSER_NO_SECURITY_BLOCKING: '1'
 
       - uses: GuillaumeFalourd/wait-sleep-action@v1
         with:
