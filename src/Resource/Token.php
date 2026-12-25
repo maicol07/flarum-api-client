@@ -31,10 +31,6 @@ class Token
      */
     public function __get(string $name)
     {
-        if ($name === 'userId') {
-            return $this->userId;
-        }
-
         return $this->token;
     }
 

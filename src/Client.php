@@ -129,11 +129,11 @@ class Client
             return $variables;
         }
 
-        return in_array($this->fluent->getType(), $this->fluent->typesWithoutJsonApi, true) ? [
-            'json' => $variables
-        ] : [
-            'json' => ['data' => $variables]
-        ];
+        if (in_array($this->fluent->getType(), $this->fluent->typesWithoutJsonApi, true)) {
+            return ['json' => $variables];
+        }
+
+        return ['json' => ['data' => $variables]];
     }
 
     /**
@@ -146,7 +146,7 @@ class Client
      */
     public function __call(string $name, $arguments)
     {
-        return call_user_func_array([$this->fluent, $name], $arguments);
+        return $this->fluent->$name(...$arguments);
     }
 
     public function getFluent(): Fluent

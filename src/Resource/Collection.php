@@ -28,7 +28,7 @@ class Collection extends Resource
      */
     public function cache(): Collection
     {
-        foreach ($this->items as $id => $item) {
+        foreach ($this->items as $item) {
             $item->cache();
         }
     

@@ -113,10 +113,7 @@ abstract class Model
     public function baseRequest(): Fluent
     {
         // Set resource type.
-        $dispatch = call_user_func_array([
-            static::$dispatcher,
-            $this->type()
-        ], []);
+        $dispatch = static::$dispatcher->{$this->type()}();
         
         // Set resource Id.
         if ($this->id) {

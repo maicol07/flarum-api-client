@@ -26,8 +26,7 @@ class Factory
         $json = json_decode($body, true);
 
         // Check if token is requested
-        $token = Arr::exists($json, 'token');
-        if (!empty($token)) {
+        if (Arr::exists($json, 'token')) {
             return new Token($json);
         }
 

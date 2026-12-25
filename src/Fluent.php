@@ -347,11 +347,11 @@ class Fluent
         }
 
         if (in_array($name, $this->pagination, true) && count($arguments) === 1) {
-            return call_user_func_array([$this, 'addQueryParameter'], Arr::prepend($arguments, $name));
+            return $this->addQueryParameter($name, $arguments[0]);
         }
 
         if (method_exists($this->client, $name)) {
-            return call_user_func_array([$this->client, $name], $arguments);
+            return $this->client->$name(...$arguments);
         }
     }
 }
