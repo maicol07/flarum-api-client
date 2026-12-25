@@ -40,7 +40,6 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^9",
-        "roave/security-advisories": "dev-latest",
         "vlucas/phpdotenv": "^5",
         "phpoption/phpoption": "^1",
         "rector/rector": "^2.7"
