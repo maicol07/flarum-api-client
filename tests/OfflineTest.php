@@ -121,6 +121,21 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function refusedRequestsDoNotLeakIntoTheNextOne(): void
+    {
+        $client = $this->client(self::DISCUSSION, 200, []);
+
+        try {
+            $client->discussions()->post(['a' => 1]);
+            self::fail('The request should have been refused.');
+        } catch (UnauthorizedRequestMethodException $exception) {
+            $client->users()->request();
+        }
+
+        $this->assertSent('GET', 'users');
+    }
+
+    /** @test */
     public function buildsTheResponse(): void
     {
         self::assertTrue($this->client('', 204)->request());

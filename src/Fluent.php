@@ -154,15 +154,18 @@ class Fluent
      */
     public function setMethod(string $method): Fluent
     {
-        $this->method = strtolower($method);
+        $method = strtolower($method);
 
         if (
             $this->client->isStrict() &&
             !$this->client->isAuthorized() &&
-            in_array($this->method, $this->methodsRequiringAuthorization, true)) {
-            throw new UnauthorizedRequestMethodException($this->method);
+            in_array($method, $this->methodsRequiringAuthorization, true)) {
+            // The refused request must not leak into the next one.
+            $this->reset();
+            throw new UnauthorizedRequestMethodException($method);
         }
 
+        $this->method = $method;
         return $this;
     }
 
