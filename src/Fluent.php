@@ -2,6 +2,7 @@
 
 namespace Maicol07\Flarum\Api;
 
+use BadMethodCallException;
 use Maicol07\Flarum\Api\Exceptions\UnauthorizedRequestMethodException;
 
 /**
@@ -326,9 +327,10 @@ class Fluent
     /**
      * @param string $name
      * @param mixed $arguments
-     * @return Fluent|void|mixed
+     * @return Fluent|mixed
      *
      * @throws UnauthorizedRequestMethodException
+     * @throws BadMethodCallException
      *
      * @noinspection MissingReturnTypeInspection
      * @noinspection MissingParameterTypeDeclarationInspection
@@ -346,12 +348,15 @@ class Fluent
             return $this->handleType($name, $arguments[0] ?? null);
         }
 
-        if (in_array($name, $this->pagination, true) && count($arguments) === 1) {
-            return $this->addQueryParameter($name, $arguments[0]);
+        if (count($arguments) <= 1 && in_array($name, $this->pagination, true)) {
+            return $this->addQueryParameter($name, $arguments[0] ?? 0);
         }
 
-        if (method_exists($this->client, $name)) {
+        // Only the public methods: the others would bounce between the two __call() forever.
+        if (in_array($name, get_class_methods($this->client), true)) {
             return $this->client->$name(...$arguments);
         }
+
+        throw new BadMethodCallException(sprintf('Method %s::%s() does not exist or its arguments are not valid.', static::class, $name));
     }
 }

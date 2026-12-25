@@ -156,6 +156,21 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
         $this->assertSent('GET', 'users');
     }
 
+    /**
+     * @test
+     * @dataProvider unavailableMethods
+     */
+    public function refusesUnavailableMethods(string $method): void
+    {
+        $this->expectException(\BadMethodCallException::class);
+        $this->client()->$method();
+    }
+
+    public function unavailableMethods(): array
+    {
+        return ['unknown' => ['nope'], 'protected' => ['getVariablesForMethod']];
+    }
+
     /** @test */
     public function buildsTheResponse(): void
     {
