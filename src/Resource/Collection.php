@@ -48,9 +48,9 @@ class Collection extends Resource
      * @param int|null $amount
      * @return Collect
      */
-    public function latest(string $by = 'created_at', ?int $amount = null): Collect
+    public function latest(string $by = 'createdAt', ?int $amount = null): Collect
     {
-        $set = $this->collect()->sortBy($by);
+        $set = $this->collect()->sortByDesc($by);
 
         if ($amount) {
             $set = $set->splice(0, $amount);

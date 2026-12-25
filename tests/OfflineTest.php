@@ -312,6 +312,19 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function sortsTheLatestItemsFirst(): void
+    {
+        $collection = new Collection([
+            ['type' => 'posts', 'id' => 1, 'attributes' => ['createdAt' => '2020-01-01T00:00:00+00:00']],
+            ['type' => 'posts', 'id' => 3, 'attributes' => ['createdAt' => '2022-01-01T00:00:00+00:00']],
+            ['type' => 'posts', 'id' => 2, 'attributes' => ['createdAt' => '2021-01-01T00:00:00+00:00']]
+        ]);
+
+        self::assertSame([3, 2, 1], $collection->latest()->pluck('id')->all());
+        self::assertSame([3], $collection->latest('createdAt', 1)->pluck('id')->all());
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);
