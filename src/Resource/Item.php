@@ -51,6 +51,11 @@ class Item extends Resource
         return $this->$name;
     }
     
+    public function __isset(string $name): bool
+    {
+        return Arr::get($this->attributes, $name) !== null || Arr::get($this->relationships, $name) !== null;
+    }
+    
     public function toArray(): array
     {
         return [

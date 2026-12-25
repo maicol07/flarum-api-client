@@ -297,6 +297,21 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function magicPropertiesCanBeChecked(): void
+    {
+        $item = new Item(['type' => 'discussions', 'id' => 1, 'attributes' => ['title' => 'Foo', 'slug' => null]]);
+        self::assertTrue(isset($item->title));
+        self::assertFalse(isset($item->slug));
+        self::assertFalse(isset($item->nope));
+
+        $discussion = new Discussion(['title' => 'Foo']);
+        self::assertFalse(isset($discussion->id));
+        $discussion->id = 5;
+        self::assertTrue(isset($discussion->id, $discussion->title));
+        self::assertSame(5, $discussion->id);
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);

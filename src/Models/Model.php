@@ -170,6 +170,11 @@ abstract class Model
      */
     public function __get($name)
     {
-        return Arr::get($this->attributes, $name);
+        return $name === 'id' ? $this->id : Arr::get($this->attributes, $name);
+    }
+    
+    public function __isset(string $name): bool
+    {
+        return $this->__get($name) !== null;
     }
 }
