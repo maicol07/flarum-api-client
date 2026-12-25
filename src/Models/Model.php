@@ -36,7 +36,7 @@ abstract class Model
     
     public static function fromResource(Item $item)
     {
-        $class = sprintf("%s\\%s", __NAMESPACE__, Str::camel(Str::singular($item->type)));
+        $class = sprintf("%s\\%s", __NAMESPACE__, Str::studly(Str::singular($item->type)));
         
         if (class_exists($class)) {
             $response = new $class($item->attributes);

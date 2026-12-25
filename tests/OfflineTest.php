@@ -336,6 +336,22 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
         (new Cache($store))->set(1, new Item(), 'discussions');
     }
 
+    /**
+     * @test
+     * @runInSeparateProcess The class must not be already loaded.
+     */
+    public function createsModelsFromResources(): void
+    {
+        $discussion = Model::fromResource(new Item(['type' => 'discussions', 'id' => 5, 'attributes' => ['title' => 'Foo']]));
+
+        self::assertInstanceOf(Discussion::class, $discussion);
+        self::assertSame(5, $discussion->id);
+        self::assertSame('Foo', $discussion->title);
+
+        $this->expectException(InvalidArgumentException::class);
+        Model::fromResource(new Item(['type' => 'unknown']));
+    }
+
     /** @test */
     public function deletesModels(): void
     {
