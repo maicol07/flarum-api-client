@@ -27,9 +27,10 @@ abstract class Model
     
     public function __construct(array $attributes = [])
     {
-        if (Arr::has($attributes, 'id')) {
-            $this->id = Arr::pluck($attributes, 'id');
+        if (isset($attributes['id'])) {
+            $this->id = $attributes['id'];
         }
+        unset($attributes['id']);
         
         $this->attributes = $attributes;
     }
@@ -88,6 +89,7 @@ abstract class Model
     {
         return new Item([
             'type' => $this->type(),
+            'id' => $this->id,
             'attributes' => $this->attributes
         ]);
     }
@@ -142,13 +144,15 @@ abstract class Model
      */
     public function save()
     {
-        return $this->baseRequest()
-            // Set method and variables.
-            ->post(
-                $this->item()->toArray()
-            )
-            // Send request.
-            ->request();
+        $data = $this->item()->toArray();
+        unset($data['id']);
+        
+        if (!$this->id) {
+            return $this->baseRequest()->post($data)->request();
+        }
+        
+        // JSON:API requires string IDs.
+        return $this->baseRequest()->patch(['id' => (string) $this->id] + $data)->request();
     }
     
     /**

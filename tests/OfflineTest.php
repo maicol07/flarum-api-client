@@ -353,6 +353,19 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function createsAndUpdatesModels(): void
+    {
+        $this->client();
+        $data = ['type' => 'discussions', 'attributes' => ['title' => 'Foo'], 'relationships' => []];
+
+        (new Discussion(['title' => 'Foo']))->save();
+        $this->assertSent('POST', 'discussions', ['data' => $data]);
+
+        (new Discussion(['id' => 5, 'title' => 'Foo']))->save();
+        $this->assertSent('PATCH', 'discussions/5', ['data' => ['id' => '5'] + $data]);
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);
