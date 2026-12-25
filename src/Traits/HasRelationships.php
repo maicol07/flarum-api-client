@@ -32,7 +32,7 @@ trait HasRelationships
             } else {
                 $this->relationships[$attribute] = [];
 
-                foreach ($data as $item) {
+                foreach ($data ?? [] as $item) {
                     $id = (int) Arr::get($item, 'id');
                     $this->relationships[$attribute][$id] = $this->parseRelationshipItem(
                         Arr::get($item, 'type'),

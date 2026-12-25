@@ -161,6 +161,14 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function acceptsEmptyRelationships(): void
+    {
+        $item = $this->client('{"data":{"type":"posts","id":"1","relationships":{"editedUser":{"data":null},"likes":{"data":[]}}}}')->request();
+
+        self::assertSame(['editedUser' => [], 'likes' => []], $item->relationships);
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);
