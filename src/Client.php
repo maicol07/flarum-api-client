@@ -14,8 +14,10 @@ use Psr\Http\Message\ResponseInterface;
  */
 class Client
 {
-    /** @var Cache */
+    /** @var Cache Cache of the last client created or used */
     protected static $cache;
+    /** @var Cache Cache of this client: the IDs of different forums must not mix */
+    protected $ownCache;
     /** @var \GuzzleHttp\Client */
     protected $client;
     /** @var Fluent */
@@ -45,7 +47,8 @@ class Client
 
         $this->fluent = new Fluent($this);
 
-        static::$cache = new Cache(new ArrayStore);
+        $this->ownCache = new Cache(new ArrayStore);
+        static::$cache = $this->ownCache;
     }
 
     /**
@@ -58,6 +61,8 @@ class Client
      */
     public function request()
     {
+        static::$cache = $this->ownCache;
+
         $method = $this->fluent->getMethod();
 
         $options = $this->getVariablesForMethod();
@@ -108,7 +113,7 @@ class Client
     }
 
     /**
-     * Get the cache object
+     * Get the cache object of the last client created or used
      *
      * @return Cache
      */

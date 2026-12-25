@@ -282,6 +282,21 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function clientsKeepTheirOwnCache(): void
+    {
+        $first = $this->client();
+        $first->request();
+
+        $second = $this->client('{"data":{"type":"tags","id":"9"}}');
+        $second->request();
+        self::assertNull(Client::getCache()->get(1, null, 'discussions'));
+
+        $first->request();
+        self::assertNotNull(Client::getCache()->get(1, null, 'discussions'));
+        self::assertNull(Client::getCache()->get(9, null, 'tags'));
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);
