@@ -274,6 +274,14 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function actsAsTheGivenUser(): void
+    {
+        $this->client(self::DISCUSSION, 200, ['token' => 'secret', 'userId' => 7])->request();
+
+        self::assertSame('Token secret; userId=7', $this->lastRequest()->getHeaderLine('Authorization'));
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);

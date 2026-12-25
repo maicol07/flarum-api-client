@@ -29,7 +29,8 @@ class Client
      * Client constructor.
      *
      * @param string $host Full FQDN hostname to your Flarum forum, eg http://example.com/forum
-     * @param array $authorization Holding the API token in the "token" key.
+     * @param array $authorization Holding the API token in the "token" key and optionally, for API keys,
+     *                             the ID of the user to act as in the "userId" key (default: 1, usually the admin).
      * @param array $options Custom options for the HTTP Client
      */
     public function __construct(string $host, array $authorization = [], array $options = [])
@@ -99,7 +100,8 @@ class Client
 
         if ($token) {
             $this->authorized = true;
-            Arr::set($headers, 'Authorization', "Token $token; userId=1");
+            $userId = Arr::get($authorization, 'userId', 1);
+            Arr::set($headers, 'Authorization', "Token $token; userId=$userId");
         }
 
         return $headers;
