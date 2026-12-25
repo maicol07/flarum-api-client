@@ -236,6 +236,34 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
         self::assertCount(0, $collection->collect());
     }
 
+    /**
+     * @test
+     * @dataProvider unexpectedBodies
+     */
+    public function refusesUnexpectedBodies(string $body): void
+    {
+        $this->expectException(\UnexpectedValueException::class);
+        $this->client($body)->request();
+    }
+
+    public function unexpectedBodies(): array
+    {
+        return ['not JSON' => ['<html></html>'], 'no data' => ['{"foo":1}']];
+    }
+
+    /** @test */
+    public function acceptsNullData(): void
+    {
+        self::assertNull($this->client('{"data":null}')->request());
+    }
+
+    /** @test */
+    public function postsWithoutAnEndpoint(): void
+    {
+        $this->client()->post(['a' => 1])->request();
+        $this->assertSent('POST', '', ['data' => ['a' => 1]]);
+    }
+
     /** @test */
     public function deletesModels(): void
     {

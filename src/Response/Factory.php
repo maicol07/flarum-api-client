@@ -8,6 +8,7 @@ use Maicol07\Flarum\Api\Resource\Collection;
 use Maicol07\Flarum\Api\Resource\Item;
 use Maicol07\Flarum\Api\Resource\Token;
 use Psr\Http\Message\ResponseInterface;
+use UnexpectedValueException;
 
 class Factory
 {
@@ -25,12 +26,20 @@ class Factory
 
         $json = json_decode($body, true);
 
+        if (!is_array($json)) {
+            throw new UnexpectedValueException('The response is not a JSON document.');
+        }
+
         // Check if token is requested
         if (Arr::exists($json, 'token')) {
             return new Token($json);
         }
 
-        $data = Arr::get($json, 'data');
+        if (!array_key_exists('data', $json)) {
+            throw new UnexpectedValueException('The response has no data.');
+        }
+
+        $data = $json['data'];
         $included = Arr::get($json, 'included', []);
 
         // Sets included values to global store.
@@ -42,8 +51,12 @@ class Factory
                 });
         }
 
+        if ($data === null) {
+            return null;
+        }
+
         // Collection, paginated and possibly empty
-        if (is_array($data) && !array_key_exists('type', $data)) {
+        if (!array_key_exists('type', $data)) {
             return (new Collection($data))->cache();
         }
 

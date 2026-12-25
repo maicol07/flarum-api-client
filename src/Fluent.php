@@ -284,7 +284,7 @@ class Fluent
 
     public function getType(): string
     {
-        return $this->segments[0];
+        return $this->segments[0] ?? '';
     }
 
     public function getVariables(): array
