@@ -93,6 +93,27 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function wrapsRelationshipsInData(): void
+    {
+        $client = $this->client();
+        $tag = ['type' => 'tags', 'id' => '1'];
+
+        $client->discussions()->post(['relationships' => ['tags' => [$tag], 'user' => ['data' => null]]])->request();
+        $this->assertSent('POST', 'discussions', ['data' => [
+            'relationships' => ['tags' => ['data' => [$tag]], 'user' => ['data' => null]]
+        ]]);
+    }
+
+    /** @test */
+    public function setsASingleVariable(): void
+    {
+        $client = $this->client();
+        $client->setVariables(['foo' => 1]);
+
+        self::assertSame(['foo' => 1], $client->getFluent()->getVariables());
+    }
+
+    /** @test */
     public function sendsHeadersAndResetsThemAfterTheRequest(): void
     {
         $client = $this->client();

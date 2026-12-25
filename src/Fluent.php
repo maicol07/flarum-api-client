@@ -2,7 +2,6 @@
 
 namespace Maicol07\Flarum\Api;
 
-use Illuminate\Support\Arr;
 use Maicol07\Flarum\Api\Exceptions\UnauthorizedRequestMethodException;
 
 /**
@@ -177,20 +176,18 @@ class Fluent
      */
     public function setVariables(array $variables = []): Fluent
     {
-        if (isset($variables['relationships'])) {
-            foreach ($variables['relationships'] as $relation => $relationship) {
-                if (!Arr::get($relationship, 'data')) {
-                    unset($variables['relationships'][$relation]);
-                    $variables['relationships'][$relation]['data'] = $relationship;
-                }
+        // The magic methods (post, patch...) pass the variables wrapped in the arguments array.
+        if (count($variables) === 1 && is_array($variables[0] ?? null)) {
+            $variables = $variables[0];
+        }
+
+        foreach ($variables['relationships'] ?? [] as $relation => $relationship) {
+            if (!is_array($relationship) || !array_key_exists('data', $relationship)) {
+                $variables['relationships'][$relation] = ['data' => $relationship];
             }
         }
 
-        if (count($variables) === 1 && is_array($variables[0])) {
-            $this->variables = $variables[0];
-        } else {
-            $this->variables = $variables;
-        }
+        $this->variables = $variables;
 
         return $this;
     }
