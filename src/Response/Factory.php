@@ -42,8 +42,8 @@ class Factory
                 });
         }
 
-        // Collection, paginated
-        if ($data && !array_key_exists('type', $data)) {
+        // Collection, paginated and possibly empty
+        if (is_array($data) && !array_key_exists('type', $data)) {
             return (new Collection($data))->cache();
         }
 

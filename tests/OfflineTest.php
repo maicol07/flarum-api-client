@@ -228,6 +228,15 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function buildsEmptyCollections(): void
+    {
+        $collection = $this->client('{"data":[]}')->discussions()->request();
+
+        self::assertInstanceOf(Collection::class, $collection);
+        self::assertCount(0, $collection->collect());
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);
