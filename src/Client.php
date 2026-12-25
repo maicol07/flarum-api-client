@@ -34,10 +34,13 @@ class Client
      */
     public function __construct(string $host, array $authorization = [], array $options = [])
     {
-        $this->client = new \GuzzleHttp\Client(array_merge([
-            'base_uri' => "$host/api/",
-            'headers' => $this->getHeaders($authorization)
-        ], $options));
+        // Header names are case-insensitive: lowercase them so that the custom ones replace the default ones.
+        $options['headers'] = array_merge(
+            array_change_key_case($this->getHeaders($authorization)),
+            array_change_key_case($options['headers'] ?? [])
+        );
+
+        $this->client = new \GuzzleHttp\Client(array_merge(['base_uri' => "$host/api/"], $options));
 
         $this->fluent = new Fluent($this);
 

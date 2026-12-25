@@ -265,6 +265,15 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     }
 
     /** @test */
+    public function mergesCustomHeadersWithTheDefaultOnes(): void
+    {
+        $this->client(self::DISCUSSION, 200, ['token' => 'secret'], ['headers' => ['User-agent' => 'Custom']])->request();
+
+        self::assertSame('Custom', $this->lastRequest()->getHeaderLine('User-Agent'));
+        self::assertSame('Token secret; userId=1', $this->lastRequest()->getHeaderLine('Authorization'));
+    }
+
+    /** @test */
     public function deletesModels(): void
     {
         $this->client('', 204);
