@@ -7,7 +7,7 @@ use Maicol07\Flarum\Api\Exceptions\UnauthorizedRequestMethodException;
 
 /**
  * Class Fluent
- * @package Maicol07\Client\Api
+ * @package Maicol07\Flarum\Api
  *
  * @method Fluent token() Set the token endpoint
  * @method Fluent discussions(int|null $id = null) Set the discussions endpoint and optionally filter the results providing a discussion ID

@@ -9,7 +9,7 @@ use Psr\Http\Message\ResponseInterface;
 
 /**
  * Class Client
- * @package Maicol07\Client\Api
+ * @package Maicol07\Flarum\Api
  * @mixin Fluent
  */
 class Client
@@ -20,16 +20,16 @@ class Client
     protected $client;
     /** @var Fluent */
     protected $fluent;
-    /** @var bool Whether to enforce specific markup/variables setting. */
+    /** @var bool Whether an API token has been provided. */
     protected $authorized = false;
-    /** @var bool */
+    /** @var bool Whether to refuse the methods requiring authorization when not authorized. */
     protected $strict = true;
 
     /**
      * Client constructor.
      *
      * @param string $host Full FQDN hostname to your Flarum forum, eg http://example.com/forum
-     * @param array $authorization Holding either "token" or "username" and "password" as keys.
+     * @param array $authorization Holding the API token in the "token" key.
      * @param array $options Custom options for the HTTP Client
      */
     public function __construct(string $host, array $authorization = [], array $options = [])
@@ -47,7 +47,7 @@ class Client
     /**
      * Request to Flarum the specified resource
      *
-     * @return bool|Resource\Collection|Resource\Item|null
+     * @return bool|Resource\Collection|Resource\Item|Resource\Token|null
      *
      * @noinspection PhpInconsistentReturnPointsInspection
      * @noinspection MissingReturnTypeInspection
@@ -171,7 +171,7 @@ class Client
         return $this;
     }
 
-    /**.
+    /**
      * Checks if user is authorized (an authorization header with the api token exists)
      *
      * @return bool
