@@ -165,7 +165,7 @@ class OfflineTest extends \PHPUnit\Framework\TestCase
     public function refusesUnavailableMethods(string $method): void
     {
         $this->expectException(\BadMethodCallException::class);
-        $this->client()->$method();
+        $this->client()->{$method}();
     }
 
     public function unavailableMethods(): array

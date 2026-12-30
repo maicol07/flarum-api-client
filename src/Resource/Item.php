@@ -48,7 +48,7 @@ class Item extends Resource
         if (Arr::has($this->relationships, $name)) {
             return Arr::get($this->relationships, $name);
         }
-        return $this->$name;
+        return $this->{$name};
     }
     
     public function __isset(string $name): bool

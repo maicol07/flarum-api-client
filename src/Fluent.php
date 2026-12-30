@@ -354,7 +354,7 @@ class Fluent
 
         // Only the public methods: the others would bounce between the two __call() forever.
         if (in_array($name, get_class_methods($this->client), true)) {
-            return $this->client->$name(...$arguments);
+            return $this->client->{$name}(...$arguments);
         }
 
         throw new BadMethodCallException(sprintf('Method %s::%s() does not exist or its arguments are not valid.', static::class, $name));

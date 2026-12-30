@@ -156,7 +156,7 @@ class Client
      */
     public function __call(string $name, $arguments)
     {
-        return $this->fluent->$name(...$arguments);
+        return $this->fluent->{$name}(...$arguments);
     }
 
     public function getFluent(): Fluent
