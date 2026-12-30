@@ -1,5 +1,161 @@
 # Changelog
 
+<a name="1.6.0"></a>
+## [1.6.0](https://github.com/maicol07/flarum-api-client/compare/1.5.4...1.6.0)
+
+> Released on December 30, 2026
+
+### ✨ Features
+
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/c323045f477316dc1dbc2dc50ddf4d3995fa8027"><code>c323045</code></a> ✨ allow choosing the user to act as</summary>
+
+  > API keys always acted as the user 1, which stays the default.
+
+  </details>
+
+### 🐛 Bug Fixes
+
+- [`17ce218`](https://github.com/maicol07/flarum-api-client/commit/17ce218a707a0601ea995bdf76383364ebabf562) 🐛 accept relationships without data
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/840d364b45b34d50884173716c68b30974e394c8"><code>840d364</code></a> 🐛 accept non-numeric IDs in single relationships</summary>
+
+  > Cast them to int, as Item and the multiple relationships already do.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/136fc6ec826369e5f08a0e623a62408830b5ff4c"><code>136fc6e</code></a> 🐛 do not send refused requests with the next one</summary>
+
+  > In strict mode the method, path and body of a refused request stayed in the builder, so the next request sent them anyway.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/7cf60660e7078e7da47aa1580e72063af91f2a72"><code>7cf6066</code></a> 🐛 wrap the relationships of the request body</summary>
+
+  > They were skipped when passed through post() and patch(), and an explicit empty data was wrapped twice. A single named variable no longer raises a warning.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/7b1fea427d4576d31a41d992e2768b72f6ff4904"><code>7b1fea4</code></a> 🐛 throw on unavailable methods</summary>
+
+  > Unknown methods silently returned null and the protected ones of the client recursed until the stack overflow. page() now honours its documented default.
+
+  </details>
+- [`0fbbe12`](https://github.com/maicol07/flarum-api-client/commit/0fbbe128c9805f25b7f857c6f42f4be264eefe22) 🐛 return a collection for empty lists
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/0f823e806d165be4abe4027b7c1f683017210c0f"><code>0f823e8</code></a> 🐛 handle unexpected responses and missing endpoints</summary>
+
+  > They raised a TypeError: now an UnexpectedValueException tells what is wrong with the response, null data returns null and a body can be sent without an endpoint.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/ade601d26712dbe7501888ed597093524f0c4006"><code>ade601d</code></a> 🐛 keep the default headers along with the custom ones</summary>
+
+  > Passing headers in the options dropped the Authorization one while isAuthorized() was still true.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/9c6a70509a605c8120366b87b5aaa44c346678d4"><code>9c6a705</code></a> 🐛 keep a cache for each client</summary>
+
+  > Creating a client emptied the cache of the existing ones, which then shared the new one.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/180147c2108e6204eac0177c93b1a09225966c6f"><code>180147c</code></a> 🐛 make the magic properties work with isset</summary>
+
+  > Reading the ID of a model also returned null.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/433db84986f6a30a9ed873c22dedcf42d2af578e"><code>433db84</code></a> 🐛 sort the latest items first</summary>
+
+  > The default attribute did not exist in Flarum, so nothing was sorted, and the order was ascending.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/b1ab94cc02dd246856ec054722ca7348fa9f2ada"><code>b1ab94c</code></a> 🐛 cache the items for an hour</summary>
+
+  > The duration is in minutes but the store expects seconds, so they expired after one minute.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/7402b1809ae91afefe443a2f1fa6a3fceb209ff4"><code>7402b18</code></a> 🐛 autoload the models created from resources</summary>
+
+  > The lowercase class name was found only when the class was already loaded.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/a5905a13d122fa5d05f0351cfe6649206c6138a8"><code>a5905a1</code></a> 🐛 update the existing models instead of creating them</summary>
+
+  > Saving a model with an ID sent a POST, and the ID given to the constructor became an array.
+
+  </details>
+
+### 💄 UI & Style
+
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/89f0cb352542099a1ab66993c48a318d001f20ea"><code>89f0cb3</code></a> 🎨 wrap the variable member names in curly braces</summary>
+
+  > Required by the WrapVariableVariableNameInCurlyBracesRector rule of Rector 2.9.
+
+  </details>
+
+### ♻️ Code Refactoring
+
+- [`b5bf8a3`](https://github.com/maicol07/flarum-api-client/commit/b5bf8a3666b0880fc980a8919c1fbd640d0addb4) ♻️ simplify the dynamic calls and drop leftovers
+
+### 📝 Docs changes
+
+- [`58bbb6b`](https://github.com/maicol07/flarum-api-client/commit/58bbb6b5005c4b785f45476563ed0d3298659967) 📝 fix the wrong PHPDocs
+
+### ✅ Tests
+
+- [`b03cbcc`](https://github.com/maicol07/flarum-api-client/commit/b03cbcc7f65cbe067147549917da8555b3862927) ✅ add offline tests on mocked responses
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/ed3f170e99a8d7bd7ef10cf3c3b6d6bf7ad68521"><code>ed3f170</code></a> ✅ read the first post from the single discussion</summary>
+
+  > Flarum no longer includes the first posts in the discussion list.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/1f72c4a4a4fd475d6da3ee2de224b8e8194f99f6"><code>1f72c4a</code></a> 🔥 drop the redundant helpers include</summary>
+
+  > Composer already autoloads them.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/42f998e714492c0f8f66686598929ec6dad19346"><code>42f998e</code></a> ✅ skip the live token test when Turnstile is required</summary>
+
+  > discuss.flarum.org now asks for a captcha on login: any other error still fails the test.
+
+  </details>
+
+### 👷 Building scripts changes
+
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/0c32bab6353e389413332cd90b00d40decfa5109"><code>0c32bab</code></a> ➖ drop roave&#x2F;security-advisories</summary>
+
+  > It now conflicts with PHP itself below 8.2.37, so the test matrix cannot be installed. Composer 2.9+ already refuses vulnerable versions.
+
+  </details>
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/bdca7073f5168eab5217539b3a902f40da38e8cd"><code>bdca707</code></a> ➕ declare the dependencies used directly</summary>
+
+  > Drop phpoption, already required by phpdotenv, and simplify the PHP constraint.
+
+  </details>
+
+### 👷 CI changes
+
+- [`c36d9a2`](https://github.com/maicol07/flarum-api-client/commit/c36d9a2751c89f16443bc79e264a86835c400878) 👷 move the CI to the maicol07/actions reusable workflows
+- [`ef2bbb1`](https://github.com/maicol07/flarum-api-client/commit/ef2bbb1509d60e2c022b8ba4b692dbd90ea09931) 👷 add Dependabot updates
+- [`22e88ff`](https://github.com/maicol07/flarum-api-client/commit/22e88fff19e25c876e1511bda504706f6d545f40) 👷 add the quality jobs
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/d1efa6c809d76124e2a9c8ba7d9b059a3ef0ed7b"><code>d1efa6c</code></a> 👷 allow vulnerable dependencies in the test matrix</summary>
+
+  > Composer refuses the only versions installable on PHP below 8.2, which the package still supports. Limited to the install step of the tests.
+
+  </details>
+- [`698b6bf`](https://github.com/maicol07/flarum-api-client/commit/698b6bfde97ce9bf61f710800bfd5ae6ff127f69) 👷 move to maicol07/actions v2 and skip the checks on the release merge
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/3e9d05cf68f0472761e0a5be9b3ff026be7887f9"><code>3e9d05c</code></a> 🐛 hold the release when a check was cancelled</summary>
+
+  > !failure() is false only for failed needs: a cancelled check let the release run.
+
+  </details>
+- [`c07bdb4`](https://github.com/maicol07/flarum-api-client/commit/c07bdb4ab83594d1fe75dad14adcddd40d870e87) 👷 pass the Gemini key to the release job
+- <details><summary><a href="https://github.com/maicol07/flarum-api-client/commit/63b9d96028cc6df369d5a731f125f8cb146f47b1"><code>63b9d96</code></a> 🔒 run the checks on a fork PR from a release&#x2F;next branch</summary>
+
+  > Anyone could name a branch release/next to skip them, and a skipped
+  > required check counts as passed. Same condition as maicol07/actions v2.2.0.
+
+  </details>
+
+### Other changes
+
+- [`cb7e2ef`](https://github.com/maicol07/flarum-api-client/commit/cb7e2ef457ec88ae9e65823e19ed92703e04d08f) 🔧 skip the release commits in the changelog
+- [`4966bea`](https://github.com/maicol07/flarum-api-client/commit/4966bea71425210313f2a1c97e70d7e82919848d) 🔥 drop Renovate in favour of Dependabot
+- [`43cf7e6`](https://github.com/maicol07/flarum-api-client/commit/43cf7e61628b34c37e4355df989de59abbbc590f) Add OpenIDEA project icon
+
 <a name="1.5.4"></a>
 ## [1.5.4](https://github.com/maicol07/flarum-api-client/compare/1.5.3...1.5.4)
 
@@ -324,9 +480,16 @@
   </details>
 
 <a name="1.0"></a>
-## [1.0](https://github.com/maicol07/flarum-api-client/compare/0.2.0-beta.2...1.0)
+## [1.0](https://github.com/maicol07/flarum-api-client/compare/0.1.2...1.0)
 
 > Released on August 27, 2020
+
+### 🐛 Bug Fixes
+
+- [`92d9687`](https://github.com/maicol07/flarum-api-client/commit/92d9687eef8b1745af0d9fdd32959f2024811448) Fixed merge to master
+- [`5bd1355`](https://github.com/maicol07/flarum-api-client/commit/5bd135547d0e1a11de8f046b9904a76e87214269) Fixed token, which should have stringtoken, userId=N
+- [`dfe4e0a`](https://github.com/maicol07/flarum-api-client/commit/dfe4e0aa5e68c8bd21fbdc831ebd83ba11520853) Fixed getting property or relationship
+- [`4217e8c`](https://github.com/maicol07/flarum-api-client/commit/4217e8cbd8070d9a981bf3bb2d112b5ce51cb3d5) Fixed relationship parsing
 
 ### ♻️ Code Refactoring
 
@@ -350,31 +513,8 @@
 
 ### 🔀 Pull Requests
 
-- [`efbd39a`](https://github.com/maicol07/flarum-api-client/commit/efbd39a3b5eeaebf65c1b7c127b7278a8cf6b26b) Merge pull request #12 from flagrow/luceos-patch-1
-
-<a name="0.2.0-beta.2"></a>
-## [0.2.0-beta.2](https://github.com/maicol07/flarum-api-client/compare/0.2.0-beta.1...0.2.0-beta.2)
-
-> Released on March 04, 2017
-
-### 🐛 Bug Fixes
-
-- [`dfe4e0a`](https://github.com/maicol07/flarum-api-client/commit/dfe4e0aa5e68c8bd21fbdc831ebd83ba11520853) Fixed getting property or relationship
-- [`4217e8c`](https://github.com/maicol07/flarum-api-client/commit/4217e8cbd8070d9a981bf3bb2d112b5ce51cb3d5) Fixed relationship parsing
-
-<a name="0.2.0-beta.1"></a>
-## [0.2.0-beta.1](https://github.com/maicol07/flarum-api-client/compare/0.1.2...0.2.0-beta.1)
-
-> Released on March 04, 2017
-
-### 🐛 Bug Fixes
-
-- [`92d9687`](https://github.com/maicol07/flarum-api-client/commit/92d9687eef8b1745af0d9fdd32959f2024811448) Fixed merge to master
-- [`5bd1355`](https://github.com/maicol07/flarum-api-client/commit/5bd135547d0e1a11de8f046b9904a76e87214269) Fixed token, which should have stringtoken, userId=N
-
-### 🔀 Pull Requests
-
 - [`839617b`](https://github.com/maicol07/flarum-api-client/commit/839617be7c05d2a9c28746fac565e8038f01f651) Merge pull request #9 from flagrow/analysis-q2QQ9l
+- [`efbd39a`](https://github.com/maicol07/flarum-api-client/commit/efbd39a3b5eeaebf65c1b7c127b7278a8cf6b26b) Merge pull request #12 from flagrow/luceos-patch-1
 
 <a name="0.1.2"></a>
 ## [0.1.2](https://github.com/maicol07/flarum-api-client/compare/0.1.1...0.1.2)
