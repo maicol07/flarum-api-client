@@ -3,6 +3,7 @@
 
 namespace Maicol07\Flarum\Api\Tests;
 
+use GuzzleHttp\Exception\ClientException;
 use Maicol07\Flarum\Api\Resource\Token;
 
 class TokenTest extends TestCase
@@ -28,7 +29,17 @@ class TokenTest extends TestCase
             'password' => env('FLARUM_PASSWORD'),
             'bypassCsrfToken' => true
         ]);
-        $token = $request->request();
+
+        try {
+            $token = $request->request();
+        } catch (ClientException $exception) {
+            // A captcha cannot be solved here: OfflineTest covers the token request and response.
+            if (strpos((string) $exception->getResponse()->getBody(), 'Turnstile') === false) {
+                throw $exception;
+            }
+
+            self::markTestSkipped('The forum requires a Turnstile challenge to log in.');
+        }
 
         self::assertInstanceOf(Token::class, $token);
         self::assertIsInt($token->userId);
